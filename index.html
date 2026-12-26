@@ -294,7 +294,7 @@
       (function () {
         // F12 控制台彩蛋：欢迎语 + 作者（页面上不显示）
         console.log(
-          "%c欢迎来到起始页 👋\n%c作者：帅鑫 & Muse\n%c点搜索框左侧图标可切换谷歌 / 必应 / 百度，输入网址可直接打开。",
+          "%c欢迎来到起始页 👋\n%c作者：帅鑫 & Muse\n%c点搜索框左侧图标可切换谷歌 / 必应 / 百度（选择会记在本机），输入网址可直接打开。",
           "font-size:16px;font-weight:700;line-height:1.8",
           "color:#8a8a8a;line-height:1.8",
           "color:#8a8a8a;line-height:1.8"
@@ -332,7 +332,17 @@
             placeholder: "在 Baidu 中搜索，或输入网址"
           }
         ];
+        // Remember the chosen engine locally so reopening the page
+        // restores it. Storage can throw (private mode, sandboxed
+        // frames); fall back to Google and keep switching working.
+        var STORAGE_KEY = "startpage.engine";
         var engineIndex = 0;
+        try {
+          var saved = window.localStorage.getItem(STORAGE_KEY);
+          for (var i = 0; i < engines.length; i++) {
+            if (engines[i].id === saved) { engineIndex = i; break; }
+          }
+        } catch (err) { /* storage unavailable; default stays Google */ }
 
         // Restart a one-shot CSS animation on an element.
         function replay(el, className) {
@@ -360,9 +370,16 @@
           engineBtn.setAttribute("aria-label", hint);
         }
 
+        // Restore the remembered engine before first paint settles,
+        // so the wordmark, placeholder and form target all match.
+        if (engineIndex !== 0) applyEngine();
+
         engineBtn.addEventListener("click", function (e) {
           engineIndex = (engineIndex + 1) % engines.length;
           applyEngine();
+          try {
+            window.localStorage.setItem(STORAGE_KEY, engines[engineIndex].id);
+          } catch (err) { /* storage unavailable; choice lasts this visit */ }
           replay(engineBtn, "switching");
           // Mouse/touch switch: hand focus back to the box on desktop
           // so typing continues; on phones don't pop the keyboard.
