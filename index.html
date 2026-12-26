@@ -4,8 +4,11 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <link rel="icon" href="data:," />
-    <title>极简浏览器起始页</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ffffff'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-size='30' font-weight='700' fill='%23000000' text-anchor='middle'%3ETJ%3C/text%3E%3C/svg%3E"
+    />
+    <title>起始页</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -120,12 +123,12 @@
       form {
         margin-top: clamp(28px, 5vh, 40px);
         width: min(560px, 100%);
-        /* Entrance lives on the form, not on .search: the box is
-           autofocused, so its own transform already sits at the
-           focus lift. Animating the same element ended at
-           translateY(0) and then handed off to that -2px lift,
-           which read as a hitch on the last frame. On the wrapper
-           the entrance ends at identity and nothing takes over. */
+        /* Entrance lives on the form, not on .search: if the box
+           takes focus mid-entrance, its own transform sits at the
+           -2px focus lift. Animating the same element would end
+           at translateY(0) and hand off to that lift, which read
+           as a hitch on the last frame. On the wrapper the
+           entrance ends at identity and nothing takes over. */
         animation: search-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.35s backwards;
       }
       .search {
@@ -369,13 +372,8 @@
           searchEl.classList.remove("submitted", "shake");
         });
 
-        // Autofocus only where a physical keyboard is expected,
-        // so phones don't pop the keyboard open on load.
-        if (window.matchMedia("(pointer: fine)").matches) {
-          input.focus();
-        }
-
-        // Typing anywhere goes straight into the search box.
+        // No autofocus on load; typing anywhere still goes
+        // straight into the search box.
         document.addEventListener("keydown", function (e) {
           if (document.activeElement === input) {
             if (e.key === "Escape") { input.value = ""; input.blur(); }
