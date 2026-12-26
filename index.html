@@ -4,6 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
+    <meta name="author" content="帅鑫 &amp; Muse" />
     <link
       rel="icon"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ffffff'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-size='30' font-weight='700' fill='%23000000' text-anchor='middle'%3ETJ%3C/text%3E%3C/svg%3E"
@@ -291,6 +292,14 @@
 
     <script>
       (function () {
+        // F12 控制台彩蛋：欢迎语 + 作者（页面上不显示）
+        console.log(
+          "%c欢迎来到起始页 👋\n%c作者：帅鑫 & Muse\n%c点搜索框左侧图标可切换谷歌 / 必应 / 百度，输入网址可直接打开。",
+          "font-size:16px;font-weight:700;line-height:1.8",
+          "color:#8a8a8a;line-height:1.8",
+          "color:#8a8a8a;line-height:1.8"
+        );
+
         var input = document.getElementById("q");
         var form = document.getElementById("form");
         var searchEl = document.getElementById("search");
