@@ -405,6 +405,11 @@
           searchEl.classList.remove("shake");
           replay(searchEl, "submitted");
 
+          // Clear the box once the search is on its way. Deferred a
+          // tick so the form still submits with the typed query —
+          // clearing synchronously here would empty it first.
+          setTimeout(function () { input.value = ""; }, 0);
+
           // A bare domain or full URL navigates directly; anything
           // else is a search.
           var isUrl = /^https?:\/\/\S+$/i.test(value) ||
